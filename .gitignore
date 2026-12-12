@@ -1,0 +1,80 @@
+# ===================================================================
+# cifar10_experiments 仓库 .gitignore
+#
+# 提交策略：
+#   代码 / 配置 / 文档 / 测试         -> 提交
+#   数据集、训练权重、结果目录        -> 忽略（均可由 train.py 重建）
+#   缓存、虚拟环境、IDE 配置          -> 忽略
+#
+# 本项目结果目录按 --out 命名（results_4_1、results_all、results_gpu、
+# replotted …），因此用 results*/ 前缀统一匹配。
+# ===================================================================
+
+# ---------- Python 字节码与构建产物 ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ---------- 测试 / 类型检查缓存 ----------
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# ---------- 虚拟环境 ----------
+.venv/
+venv/
+ENV/
+env/
+.conda/
+
+# ---------- CIFAR-10 数据集 ----------
+# data/cifar-10-batches-py 约 177 MB，是 torchvision 的公开数据集，
+# 运行 train.py --download 会自动重新下载，无需纳入版本控制。
+data/
+*.tar.gz
+
+# ---------- 训练输出与结果目录（可由 train.py 重建）----------
+# results_gpu/ 约 97 MB，其中 9 个 best.pt 权重占 94 MB。
+results*/
+smoke*/
+replotted*/
+*_results/
+
+# ---------- 模型权重 ----------
+*.pt
+*.pth
+*.onnx
+*.h5
+*.ckpt
+
+# ---------- 临时文件 ----------
+*.log
+*.tmp
+*.temp
+*.bak
+*.orig
+*~
+
+# ---------- 编辑器 / IDE ----------
+# .idea/ 含本机解释器路径与运行配置，换电脑即失效，故不提交
+.idea/
+.vscode/
+*.swp
+*.swo
+.ipynb_checkpoints/
+
+# ---------- 操作系统 ----------
+.DS_Store
+Thumbs.db
+desktop.ini

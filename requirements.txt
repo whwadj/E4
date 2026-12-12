@@ -1,0 +1,13 @@
+# 注意：Windows 上 PyPI 的默认 torch wheel 是 CPU-only，
+# 直接 pip install -r 本文件只会得到 CPU 版，--device cuda 将不可用。
+#
+# GPU 安装（torch 与 torchvision 必须成对、版本匹配）：
+#   python -m pip install --index-url https://download.pytorch.org/whl/cu126 "torch==2.14.1+cu126" "torchvision==0.29.1+cu126"
+# 装完 CUDA 版后不要再用本文件覆盖这两个包，否则会被降回 CPU 版。
+# 版本对应：cu126 属 CUDA 12.x，可跑在 12.x 驱动上；cu130 需要 580+ 驱动。
+# torch 2.15.0 目前只有 CPU wheel，GPU 运行最高用 2.14.1。
+torch
+torchvision
+numpy
+matplotlib>=3.7
+Pillow
